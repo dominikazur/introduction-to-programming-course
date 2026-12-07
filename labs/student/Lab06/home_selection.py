@@ -4,7 +4,7 @@ from pathlib import Path
 import pandas as pd
 
 MAX_CLOUD = 20
-MAX_SIZE_MB = 250
+MAX_SIZE_MB = 100
 BASE_DIR = Path(__file__).resolve().parent
 INPUT_PATH = BASE_DIR / "data" / "home_scenes.csv"
 OUTPUT_PATH = BASE_DIR / "results" / "home_selection.csv"
@@ -23,6 +23,10 @@ def choose_scenes(records, max_cloud, max_size_mb):
     """Select eligible scenes no larger than the individual scene size limit."""
     selected = []
     # HOME TASK: write the selection loop here.
+    for record in records:
+        status = assess_scene(record, max_cloud)
+        if status == "ELIGIBLE" and record["size_mb"] <= max_size_mb:
+            selected.append({"scene_id": record["scene_id"], "size_mb": record["size_mb"]}) 
     return selected
 
 
