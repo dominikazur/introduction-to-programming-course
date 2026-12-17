@@ -92,7 +92,7 @@ def main():
     print(f"Saved {plot_path.stem}_east.png and {plot_path.stem}_north.png in results/.")
 
     offset = estimate_offset(positions, BEFORE_DATE, AFTER_DATE)
-    print(f"Comparison dates: {BEFORE_DATE} and {AFTER_DATE}")
+    print("Comparison dates: {BEFORE_DATE} and {AFTER_DATE}")
     if offset is None:
         print("No offset available. Check step C and the comparison dates.")
         return
@@ -103,5 +103,3 @@ def main():
 
 if __name__ == "__main__":
     main()
-
-print("Hello World")
